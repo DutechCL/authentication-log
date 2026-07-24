@@ -1,0 +1,57 @@
+{
+    "name": "twgroup/authentication-log",
+    "description": "Log successful and failed logins, and logouts, for Laravel applications.",
+    "type": "library",
+    "keywords": [
+        "laravel",
+        "authentication",
+        "login",
+        "logout",
+        "audit",
+        "security",
+        "twgroup"
+    ],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "TWGroup",
+            "email": "dev@twgroup.cl"
+        }
+    ],
+    "require": {
+        "php": "^7.4|^8.0",
+        "illuminate/auth": "^7.0|^8.0|^9.0|^10.0|^11.0",
+        "illuminate/console": "^7.0|^8.0|^9.0|^10.0|^11.0",
+        "illuminate/database": "^7.0|^8.0|^9.0|^10.0|^11.0",
+        "illuminate/support": "^7.0|^8.0|^9.0|^10.0|^11.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^5.0|^6.0|^7.0|^8.0|^9.0",
+        "phpunit/phpunit": "^8.5|^9.0|^10.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Twgroup\\AuthenticationLog\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Twgroup\\AuthenticationLog\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Twgroup\\AuthenticationLog\\AuthenticationLogServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

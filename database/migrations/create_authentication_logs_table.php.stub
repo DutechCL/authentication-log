@@ -1,0 +1,42 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class CreateAuthenticationLogsTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        $tableName = config('authentication-log.table', 'authentication_logs');
+
+        Schema::create($tableName, function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->nullableMorphs('authenticatable', 'auth_logs_authenticatable_index');
+            $table->string('ip_address', 45)->nullable();
+            $table->text('user_agent')->nullable();
+            $table->timestamp('login_at')->nullable();
+            $table->boolean('login_successful')->default(false);
+            $table->timestamp('logout_at')->nullable();
+
+            $table->index('login_at');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        $tableName = config('authentication-log.table', 'authentication_logs');
+
+        Schema::dropIfExists($tableName);
+    }
+}
